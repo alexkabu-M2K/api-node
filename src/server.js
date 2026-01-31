@@ -1,15 +1,11 @@
 import http from 'node:http';
-import users from './mocks/users.js';
+import UserController from './controllers/UserControler.js';
 
 http.createServer(({ url, method }, response) => {
 
     if (url === '/users' && method === 'GET') {
-        response.writeHead(
-            200,
-            { 'content-type': 'application/json; charset=utf-8' }
-        );
-        response.end(JSON.stringify(users));
-        return;
+        UserController.getUsers(response);
+        
     }
 
     response.writeHead(
