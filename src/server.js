@@ -1,26 +1,22 @@
-import { randomUUID } from 'node:crypto';
 import http from 'node:http';
+import users from './mocks/users.js';
 
-const user = {
-    id: crypto.randomUUID(),
-    name: 'Alex Bessa',
-    phone: '85992855525',
-    adress: {
-        street: 'Raimundo Alves Cavalcante',
-        number: 71
+http.createServer(({ url, method }, response) => {
+
+    if (url === '/users' && method === 'GET') {
+        response.writeHead(
+            200,
+            { 'content-type': 'application/json; charset=utf-8' }
+        );
+        response.end(JSON.stringify(users));
+        return;
     }
-}
 
-const userJSON = JSON.stringify(user);
-
-
-http.createServer((request, response) => {
     response.writeHead(
-        200,
-        {'content-type': 'application/json; charset=utf-8'
-            
-         });
+        404,
+        { 'content-type': 'text/html; charset=utf-8' }
+    );
+    response.end(`Cannot ${method} ${url}`);
 
-    response.end(userJSON);
 }).listen(3000);
 
